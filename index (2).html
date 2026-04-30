@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultivo de Trucha Arcoíris en Guatemala — FAO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── VARIABLES ── */
+  :root {
+    --c-dark:    #003845;
+    --c-primary: #005F73;
+    --c-secondary:#0A9396;
+    --c-accent:  #94D2BD;
+    --c-light:   #E9F5F3;
+    --c-white:   #FFFFFF;
+    --c-text:    #1a2e33;
+    --c-muted:   #4a7a82;
+    --radius:    16px;
+    --shadow:    0 4px 24px rgba(0,95,115,.13);
+    --shadow-hover: 0 12px 40px rgba(0,95,115,.22);
+    --transition: .35s cubic-bezier(.4,0,.2,1);
+    --ff-title: 'Montserrat', sans-serif;
+    --ff-body:  'Open Sans', sans-serif;
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-body);
+    background: var(--c-light);
+    color: var(--c-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--c-dark) 0%, var(--c-primary) 55%, var(--c-secondary) 100%);
+    color: var(--c-white);
+    padding: 3rem 1.25rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2394D2BD' fill-opacity='0.07'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(148,210,189,.18);
+    border: 1px solid rgba(148,210,189,.35);
+    color: var(--c-accent);
+    font-family: var(--ff-title);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  header h1 {
+    font-family: var(--ff-title);
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    max-width: 680px;
+    margin: 0 auto 1rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,.2);
+  }
+  header h1 span { color: var(--c-accent); }
+  header p {
+    font-size: clamp(.9rem, 2.5vw, 1.1rem);
+    color: rgba(255,255,255,.82);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .wave {
+    position: absolute; bottom: -2px; left: 0; width: 100%;
+    line-height: 0;
+  }
+  .wave svg { display: block; width: 100%; }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: var(--ff-title);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 800;
+    color: var(--c-primary);
+    margin-bottom: 1.5rem;
+    padding-left: .9rem;
+    border-left: 4px solid var(--c-accent);
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+  @media (min-width: 520px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--c-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-top: 4px solid var(--c-secondary);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,147,150,.04), transparent);
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .card:hover::after { opacity: 1; }
+  .card.hidden { opacity: 0; transform: translateY(30px); }
+  .card.visible { animation: fadeUp .55s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-icon {
+    font-size: 2.4rem;
+    margin-bottom: .6rem;
+    line-height: 1;
+  }
+  .card-stat {
+    font-family: var(--ff-title);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 900;
+    color: var(--c-primary);
+    line-height: 1.1;
+    margin-bottom: .35rem;
+  }
+  .card-title {
+    font-family: var(--ff-title);
+    font-size: .82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--c-secondary);
+    margin-bottom: .5rem;
+  }
+  .card-desc {
+    font-size: .83rem;
+    color: var(--c-muted);
+    line-height: 1.55;
+  }
+  .card-expand-btn {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .85rem;
+    font-family: var(--ff-title);
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--c-secondary);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    transition: color var(--transition);
+  }
+  .card-expand-btn svg { transition: transform var(--transition); }
+  .card.expanded .card-expand-btn svg { transform: rotate(180deg); }
+  .card-expand-btn:hover { color: var(--c-primary); }
+
+  /* ── PANEL EXPANDIBLE ── */
+  .card-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .35s;
+  }
+  .card-panel.open { max-height: 400px; }
+  .card-panel-inner {
+    border-top: 1px solid var(--c-light);
+    margin-top: .85rem;
+    padding-top: .85rem;
+    font-size: .82rem;
+    color: var(--c-muted);
+    line-height: 1.6;
+  }
+  .card-panel-inner strong { color: var(--c-primary); }
+
+  /* ── CHARTS SECTION ── */
+  .charts-section { margin-bottom: 3.5rem; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 760px) {
+    .charts-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .chart-card {
+    background: var(--c-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+  .chart-card.hidden { opacity: 0; transform: translateY(30px); }
+  .chart-card.visible { animation: fadeUp .6s cubic-bezier(.4,0,.2,1) forwards; }
+  .chart-header { margin-bottom: 1.1rem; }
+  .chart-label {
+    display: inline-block;
+    background: var(--c-light);
+    color: var(--c-secondary);
+    font-family: var(--ff-title);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    margin-bottom: .5rem;
+  }
+  .chart-title {
+    font-family: var(--ff-title);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--c-primary);
+  }
+  .chart-subtitle {
+    font-size: .78rem;
+    color: var(--c-muted);
+    margin-top: .2rem;
+  }
+  canvas { width: 100% !important; display: block; }
+
+  /* ── TOOLTIP ── */
+  .tooltip {
+    position: fixed;
+    background: var(--c-dark);
+    color: var(--c-white);
+    font-family: var(--ff-body);
+    font-size: .78rem;
+    padding: .4rem .75rem;
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .2s;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .tooltip.show { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--c-dark);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+    font-size: .78rem;
+    line-height: 1.8;
+  }
+  footer .footer-apa {
+    max-width: 680px;
+    margin: 0 auto .75rem;
+    font-style: italic;
+    color: rgba(255,255,255,.55);
+  }
+  footer .footer-credit {
+    font-family: var(--ff-title);
+    font-weight: 700;
+    font-size: .82rem;
+    color: var(--c-accent);
+    letter-spacing: .05em;
+  }
+  footer .footer-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--c-secondary);
+    border-radius: 99px;
+    margin: .9rem auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="header-badge">Infografía Científica · FAO · Guatemala</div>
+  <h1>Cultivo de <span>Trucha Arcoíris</span> a Pequeña Escala</h1>
+  <p>Visualización de los 8 datos estadísticos más relevantes de la Guía Práctica FAO para el cultivo sostenible en Guatemala, complementada con histograma y gráfico de líneas.</p>
+  <div class="wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,65 1080,0 1440,35 L1440,60 L0,60 Z" fill="#E9F5F3"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main>
+
+  <!-- 8 TARJETAS -->
+  <h2 class="section-title">📊 Datos Clave de la Guía FAO</h2>
+  <div class="cards-grid" id="cardsGrid">
+
+    <article class="card hidden" data-index="0">
+      <div class="card-icon">🌡️</div>
+      <div class="card-stat">10–18 °C</div>
+      <div class="card-title">Temperatura Óptima</div>
+      <div class="card-desc">Rango ideal del agua para el crecimiento eficiente de la trucha arcoíris.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          La trucha arcoíris (<em>Oncorhynchus mykiss</em>) requiere aguas frías y bien oxigenadas. <strong>Por debajo de 10 °C</strong> el metabolismo se ralentiza severamente; <strong>por encima de 18 °C</strong> el estrés térmico puede causar mortalidades masivas. Guatemala ofrece estas condiciones en zonas de altiplano (> 1 800 m.s.n.m.).
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="1">
+      <div class="card-icon">💧</div>
+      <div class="card-stat">≥ 7 mg/L</div>
+      <div class="card-title">Oxígeno Disuelto</div>
+      <div class="card-desc">Concentración mínima de oxígeno disuelto para garantizar la supervivencia y el crecimiento.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          Niveles <strong>inferiores a 5 mg/L</strong> provocan estrés agudo. La FAO recomienda monitoreo diario con oxímetros portátiles. En estanques de alta densidad se emplean aireadores de paleta o sistemas de cascada para mantener la saturación de oxígeno óptima.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="2">
+      <div class="card-icon">🐟</div>
+      <div class="card-stat">15–25 kg/m³</div>
+      <div class="card-title">Densidad de Siembra</div>
+      <div class="card-desc">Densidad recomendada para sistemas de cultivo semi-intensivo en estanques de tierra o concreto.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          Superar los <strong>25 kg/m³</strong> aumenta el riesgo de enfermedades y canibalismo. La densidad óptima depende del caudal disponible: a mayor renovación de agua, mayor biomasa tolerada. En pequeña escala guatemalteca, densidades de <strong>15–20 kg/m³</strong> son las más sostenibles.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="3">
+      <div class="card-icon">🍽️</div>
+      <div class="card-stat">1.2–1.5 : 1</div>
+      <div class="card-title">Factor de Conversión</div>
+      <div class="card-desc">Índice de conversión alimenticia (FCA): kilogramos de alimento por kg de ganancia de peso vivo.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          Un FCA de <strong>1.2:1</strong> indica que por cada 1.2 kg de alimento suministrado se obtiene 1 kg de trucha. Es uno de los mejores ratios dentro de la acuicultura global. El alimento representa <strong>60–70% de los costos de producción</strong>, por lo que optimizar el FCA es crítico para la rentabilidad.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="4">
+      <div class="card-icon">⏱️</div>
+      <div class="card-stat">9–12 meses</div>
+      <div class="card-title">Ciclo de Producción</div>
+      <div class="card-desc">Tiempo promedio desde la siembra de alevines hasta alcanzar el peso comercial (≥ 250 g).</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          La duración del ciclo varía según la altitud y temperatura del agua. En el altiplano guatemalteco, con temperaturas de <strong>12–16 °C</strong>, el ciclo típico es de 10–12 meses para alcanzar peces de <strong>250–350 g</strong>, talla preferida en el mercado local y de exportación a restaurantes especializados.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="5">
+      <div class="card-icon">🧪</div>
+      <div class="card-stat">pH 6.5–8.0</div>
+      <div class="card-title">Rango de pH</div>
+      <div class="card-desc">Intervalo de acidez–alcalinidad tolerable para el bienestar fisiológico de la trucha.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          pH extremos afectan la absorción de oxígeno y la integridad branquial. <strong>pH < 5</strong> es letal; <strong>pH > 9.5</strong> produce irritación severa. El rango <strong>7.0–7.8</strong> es el más favorable. Las aguas volcánicas de Guatemala pueden presentar pH ácido, requiriendo encalado preventivo de los estanques.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="6">
+      <div class="card-icon">📈</div>
+      <div class="card-stat">35–45%</div>
+      <div class="card-title">Proteína en Dieta</div>
+      <div class="card-desc">Porcentaje de proteína cruda en el alimento balanceado para etapas de engorde de trucha.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          La trucha es un pez carnívoro con alta demanda proteica. <strong>Alevines</strong> requieren hasta <strong>50% de proteína</strong>; en engorde se reduce a 35–45%. Fuentes proteicas incluyen harina de pescado (premium), soya y productos de origen animal. Reducir proteína sin afectar el FCA es el principal reto nutricional.
+        </div>
+      </div>
+    </article>
+
+    <article class="card hidden" data-index="7">
+      <div class="card-icon">🏔️</div>
+      <div class="card-stat">> 1 800 m</div>
+      <div class="card-title">Altitud Recomendada</div>
+      <div class="card-desc">Altitud mínima sobre el nivel del mar para garantizar temperaturas adecuadas en Guatemala.</div>
+      <button class="card-expand-btn" aria-expanded="false">
+        Ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="card-panel">
+        <div class="card-panel-inner">
+          Los departamentos de <strong>Huehuetenango, Quetzaltenango, San Marcos y Chiquimula</strong> cuentan con ríos y nacimientos en rango óptimo. A mayor altitud, menor riesgo de sobrecalentamiento estival. La FAO identifica Guatemala como un país con <strong>alto potencial inexplotado</strong> para trucha a pequeña escala.
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /cards-grid -->
+
+  <!-- ══ CHARTS ══ -->
+  <div class="charts-section">
+    <h2 class="section-title">📉 Análisis Gráfico</h2>
+    <div class="charts-grid">
+
+      <!-- HISTOGRAMA -->
+      <div class="chart-card hidden" id="histCard">
+        <div class="chart-header">
+          <div class="chart-label">Histograma</div>
+          <div class="chart-title">Distribución de Peso en Cosecha</div>
+          <div class="chart-subtitle">Frecuencia de peces (%) por intervalo de peso (g) al momento de cosecha</div>
+        </div>
+        <canvas id="histCanvas" height="220"></canvas>
+      </div>
+
+      <!-- LÍNEAS -->
+      <div class="chart-card hidden" id="lineCard">
+        <div class="chart-header">
+          <div class="chart-label">Gráfico de Líneas</div>
+          <div class="chart-title">Crecimiento Mensual de la Trucha</div>
+          <div class="chart-subtitle">Evolución del peso promedio (g) durante el ciclo de producción de 12 meses</div>
+        </div>
+        <canvas id="lineCanvas" height="220"></canvas>
+      </div>
+
+    </div>
+  </div><!-- /charts-section -->
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-apa">
+    Organización de las Naciones Unidas para la Alimentación y la Agricultura [FAO]. (2010). <em>Cultivo de trucha arcoíris (Oncorhynchus mykiss): Guía práctica para pequeños productores en Guatemala.</em> FAO Circular de Pesca y Acuicultura. Roma: FAO.
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-credit">✦ Diseñado por: Isabel Thibeault Gutarra ✦</div>
+</footer>
+
+<!-- TOOLTIP GLOBAL -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ─── INTERSECTION OBSERVER → cards ─── */
+const allAnimated = document.querySelectorAll('.card, .chart-card');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const delay = (el.dataset.index ?? 0) * 80;
+      setTimeout(() => {
+        el.classList.remove('hidden');
+        el.classList.add('visible');
+      }, delay);
+      io.unobserve(el);
+    }
+  });
+}, { threshold: 0.12 });
+allAnimated.forEach(el => io.observe(el));
+
+/* ─── EXPANDIBLE PANELS ─── */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const panel = card.querySelector('.card-panel');
+    const btn   = card.querySelector('.card-expand-btn');
+    const isOpen = panel.classList.contains('open');
+
+    // close others
+    document.querySelectorAll('.card-panel.open').forEach(p => {
+      p.classList.remove('open');
+      p.closest('.card').classList.remove('expanded');
+      p.closest('.card').querySelector('.card-expand-btn').setAttribute('aria-expanded','false');
+    });
+
+    if (!isOpen) {
+      panel.classList.add('open');
+      card.classList.add('expanded');
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+/* ─── TOOLTIP ─── */
+const tooltip = document.getElementById('tooltip');
+function showTip(e, text) {
+  tooltip.textContent = text;
+  tooltip.classList.add('show');
+  moveTip(e);
+}
+function moveTip(e) {
+  tooltip.style.left = (e.clientX + 14) + 'px';
+  tooltip.style.top  = (e.clientY - 32) + 'px';
+}
+function hideTip() { tooltip.classList.remove('show'); }
+
+/* ══════════════════════════════════════
+   HISTOGRAMA — canvas manual
+══════════════════════════════════════ */
+(function drawHistogram() {
+  const canvas = document.getElementById('histCanvas');
+  const dpr    = window.devicePixelRatio || 1;
+
+  function render() {
+    const W = canvas.parentElement.clientWidth - 48;
+    const H = 220;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    // DATA: frecuencia (%) por intervalo de peso (g)
+    const bars = [
+      { label: '50–100',  pct: 5  },
+      { label: '101–150', pct: 12 },
+      { label: '151–200', pct: 20 },
+      { label: '201–250', pct: 28 },
+      { label: '251–300', pct: 22 },
+      { label: '301–350', pct: 10 },
+      { label: '351–400', pct: 3  },
+    ];
+
+    const padL = 44, padR = 12, padT = 18, padB = 48;
+    const cW = W - padL - padR;
+    const cH = H - padT - padB;
+    const maxPct = 32;
+
+    // grid lines
+    ctx.strokeStyle = '#E9F5F3';
+    ctx.lineWidth   = 1;
+    ctx.font        = `${11 / dpr}px 'Open Sans', sans-serif`;
+    ctx.fillStyle   = '#4a7a82';
+    ctx.textAlign   = 'right';
+    [0,8,16,24,32].forEach(v => {
+      const y = padT + cH - (v / maxPct) * cH;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText(v + '%', padL - 6, y + 4);
+    });
+
+    // bars
+    const bW = cW / bars.length;
+    bars.forEach((b, i) => {
+      const bH  = (b.pct / maxPct) * cH;
+      const x   = padL + i * bW + bW * .1;
+      const y   = padT + cH - bH;
+      const bwi = bW * .8;
+
+      // gradient
+      const grd = ctx.createLinearGradient(0, y, 0, y + bH);
+      grd.addColorStop(0, '#0A9396');
+      grd.addColorStop(1, '#94D2BD');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.roundRect(x, y, bwi, bH, [4, 4, 0, 0]);
+      ctx.fill();
+
+      // value label
+      ctx.fillStyle   = '#005F73';
+      ctx.textAlign   = 'center';
+      ctx.font        = `bold ${11 / dpr}px 'Open Sans', sans-serif`;
+      ctx.fillText(b.pct + '%', x + bwi / 2, y - 5);
+
+      // x label
+      ctx.fillStyle = '#4a7a82';
+      ctx.font      = `${9.5 / dpr}px 'Open Sans', sans-serif`;
+      ctx.fillText(b.label, x + bwi / 2, H - padB + 14);
+    });
+
+    // axes
+    ctx.strokeStyle = '#94D2BD';
+    ctx.lineWidth   = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + cH);
+    ctx.lineTo(W - padR, padT + cH);
+    ctx.stroke();
+
+    // x-axis title
+    ctx.fillStyle = '#005F73';
+    ctx.font      = `bold ${10.5 / dpr}px 'Montserrat', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('Intervalo de Peso (g)', W / 2, H - 4);
+  }
+
+  render();
+  window.addEventListener('resize', render);
+
+  // tooltip on hover
+  canvas.addEventListener('mousemove', e => {
+    const rect  = canvas.getBoundingClientRect();
+    const mx    = e.clientX - rect.left;
+    const bars  = [
+      { label:'50–100 g',  pct:5 },
+      { label:'101–150 g', pct:12 },
+      { label:'151–200 g', pct:20 },
+      { label:'201–250 g', pct:28 },
+      { label:'251–300 g', pct:22 },
+      { label:'301–350 g', pct:10 },
+      { label:'351–400 g', pct:3 },
+    ];
+    const W     = canvas.clientWidth;
+    const padL  = 44, padR = 12;
+    const cW    = W - padL - padR;
+    const bW    = cW / bars.length;
+    const idx   = Math.floor((mx - padL) / bW);
+    if (idx >= 0 && idx < bars.length) {
+      showTip(e, `${bars[idx].label}: ${bars[idx].pct}% de los peces`);
+    } else { hideTip(); }
+  });
+  canvas.addEventListener('mouseleave', hideTip);
+  canvas.addEventListener('mousemove', moveTip);
+})();
+
+/* ══════════════════════════════════════
+   GRÁFICO DE LÍNEAS — canvas manual
+══════════════════════════════════════ */
+(function drawLine() {
+  const canvas = document.getElementById('lineCanvas');
+  const dpr    = window.devicePixelRatio || 1;
+
+  // DATA: peso promedio (g) por mes
+  const data = [
+    { mes: 'Mes 1',  peso: 5   },
+    { mes: 'Mes 2',  peso: 12  },
+    { mes: 'Mes 3',  peso: 28  },
+    { mes: 'Mes 4',  peso: 55  },
+    { mes: 'Mes 5',  peso: 88  },
+    { mes: 'Mes 6',  peso: 125 },
+    { mes: 'Mes 7',  peso: 162 },
+    { mes: 'Mes 8',  peso: 195 },
+    { mes: 'Mes 9',  peso: 222 },
+    { mes: 'Mes 10', peso: 248 },
+    { mes: 'Mes 11', peso: 268 },
+    { mes: 'Mes 12', peso: 285 },
+  ];
+
+  let hoveredIdx = -1;
+
+  function getCoords(ctx, W, H) {
+    const padL = 50, padR = 14, padT = 20, padB = 48;
+    const cW   = W - padL - padR;
+    const cH   = H - padT - padB;
+    const maxP = 320;
+    const pts  = data.map((d, i) => ({
+      x: padL + (i / (data.length - 1)) * cW,
+      y: padT + cH - (d.peso / maxP) * cH,
+    }));
+    return { padL, padR, padT, padB, cW, cH, maxP, pts };
+  }
+
+  function render() {
+    const W = canvas.parentElement.clientWidth - 48;
+    const H = 220;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const { padL, padT, padB, cH, maxP, pts } = getCoords(ctx, W, H);
+
+    // grid
+    ctx.strokeStyle = '#E9F5F3';
+    ctx.lineWidth   = 1;
+    ctx.font        = `${10.5 / dpr}px 'Open Sans', sans-serif`;
+    ctx.fillStyle   = '#4a7a82';
+    ctx.textAlign   = 'right';
+    [0, 80, 160, 240, 320].forEach(v => {
+      const y = padT + cH - (v / maxP) * cH;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - 14, y); ctx.stroke();
+      ctx.fillText(v + 'g', padL - 6, y + 4);
+    });
+
+    // area fill
+    const grd = ctx.createLinearGradient(0, padT, 0, padT + cH);
+    grd.addColorStop(0, 'rgba(10,147,150,.22)');
+    grd.addColorStop(1, 'rgba(148,210,189,0)');
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, padT + cH);
+    pts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(pts[pts.length - 1].x, padT + cH);
+    ctx.closePath();
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    // line
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) {
+      const cp1x = (pts[i - 1].x + pts[i].x) / 2;
+      ctx.bezierCurveTo(cp1x, pts[i-1].y, cp1x, pts[i].y, pts[i].x, pts[i].y);
+    }
+    ctx.strokeStyle = '#0A9396';
+    ctx.lineWidth   = 2.5;
+    ctx.stroke();
+
+    // dots
+    pts.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, hoveredIdx === i ? 7 : 4.5, 0, Math.PI * 2);
+      ctx.fillStyle   = hoveredIdx === i ? '#005F73' : '#0A9396';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth   = 2;
+      ctx.stroke();
+    });
+
+    // x labels (every 2)
+    ctx.fillStyle = '#4a7a82';
+    ctx.textAlign = 'center';
+    ctx.font      = `${9.5 / dpr}px 'Open Sans', sans-serif`;
+    data.forEach((d, i) => {
+      if (i % 2 === 0) ctx.fillText(d.mes, pts[i].x, H - padB + 15);
+    });
+
+    // axes
+    ctx.strokeStyle = '#94D2BD';
+    ctx.lineWidth   = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + cH);
+    ctx.lineTo(W - 14, padT + cH);
+    ctx.stroke();
+
+    // x title
+    ctx.fillStyle = '#005F73';
+    ctx.font      = `bold ${10.5 / dpr}px 'Montserrat', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('Mes del Ciclo de Producción', W / 2, H - 4);
+
+    // hovered value label
+    if (hoveredIdx >= 0) {
+      const p = pts[hoveredIdx];
+      const d = data[hoveredIdx];
+      ctx.beginPath();
+      ctx.roundRect(p.x - 30, p.y - 30, 60, 22, [6]);
+      ctx.fillStyle = '#005F73';
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font      = `bold ${11 / dpr}px 'Montserrat', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(d.peso + ' g', p.x, p.y - 14);
+    }
+  }
+
+  render();
+  window.addEventListener('resize', render);
+
+  // hover
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx   = e.clientX - rect.left;
+    const W    = canvas.clientWidth;
+    const H    = canvas.clientHeight;
+    const ctx  = canvas.getContext('2d');
+    const { pts } = getCoords(ctx, W, H);
+
+    let closest = -1, minDist = 20;
+    pts.forEach((p, i) => {
+      const d = Math.abs(mx - p.x);
+      if (d < minDist) { minDist = d; closest = i; }
+    });
+
+    if (closest !== hoveredIdx) {
+      hoveredIdx = closest;
+      render();
+    }
+
+    if (closest >= 0) {
+      showTip(e, `${data[closest].mes}: ${data[closest].peso} g promedio`);
+    } else { hideTip(); }
+  });
+  canvas.addEventListener('mouseleave', () => {
+    hoveredIdx = -1;
+    render();
+    hideTip();
+  });
+  canvas.addEventListener('mousemove', moveTip);
+})();
+</script>
+</body>
+</html>
